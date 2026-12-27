@@ -42,6 +42,6 @@ The mod checks the latest `weskerhelper/pear-karaoke` GitHub release once in the
 
 ## Uninstall
 
-Close the game and launcher, then run **Pear Karaoke Uninstall.cmd** in this VISE folder. It backs up and removes Karaoke's plugins, control script, updater, documents, and saved toggle. It leaves Pear Music and VISE installed. The backup remains under `pear-karaoke-backups` for recovery.
+Close the game and launcher, then double-click **Pear Karaoke Uninstall.cmd** in the folder containing `vise_core.dll`, alongside the `scripts` and `plugins` folders. Keep **pear-karaoke-uninstall.ps1** beside the CMD file. It backs up and removes Karaoke's plugins, control script, updater, documents, and saved toggle. It leaves Pear Music and VISE installed. The backup remains under `pear-karaoke-backups` for recovery.
 
 This ZIP contains no music, lyrics, game assets, or Rust build executables. Source and license notices are in the project repository and the `pear-karaoke` document folder.

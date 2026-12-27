@@ -40,7 +40,7 @@ While the car radio wheel is open, hold D-pad Left and press Start to toggle kar
 
 Lyrics hide when playback is paused, the game or VISE menu is open, or a cutscene is playing. The companion tries Better Lyrics' cached word or syllable timing first, then LRCLIB if the first result is missing or incomplete. Some songs have only line timing or no synchronized lyrics. A line without enough word timestamps appears highlighted together rather than sweeping across words at a guessed pace.
 
-To uninstall, close the game and launcher and run `Pear Karaoke Uninstall.cmd` in the VISE folder. It backs up and removes Karaoke's installed files and saved toggle while leaving Pear Music and VISE in place.
+To uninstall, close the game and launcher, then double-click `Pear Karaoke Uninstall.cmd` in the folder containing `vise_core.dll`, alongside the `scripts` and `plugins` folders. Keep `pear-karaoke-uninstall.ps1` beside the CMD file. It backs up and removes Karaoke's installed files and saved toggle while leaving Pear Music and VISE in place.
 
 ## Updates
 
