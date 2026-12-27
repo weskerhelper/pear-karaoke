@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an improvement to Pear Karaoke.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: Please search existing issues first. Do not paste copyrighted song lyrics.
+  - type: textarea
+    id: need
+    attributes:
+      label: What would this improve?
+      description: Describe the situation and how the current behavior affects you.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should Pear Karaoke do?
+      description: Give an example of how a player would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other details (optional)
+      description: Mockups, related issues, input device, or other approaches you considered.
+    validations:
+      required: false

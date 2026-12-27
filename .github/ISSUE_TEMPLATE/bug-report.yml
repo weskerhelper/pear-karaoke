@@ -1,0 +1,91 @@
+name: Bug or error report
+description: Report a lyric, display, control, performance, install, or update problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search existing issues first. Share only relevant log lines and remove private paths, account details, and song titles if you prefer to keep them private. Do not paste lyrics.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Where does it happen?
+      options:
+        - Lyric matching or timing
+        - On-screen text or highlighting
+        - Car radio or headphones
+        - Radio wheel toggle
+        - Installation, update, or uninstall
+        - Performance or FPS
+        - Other error
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Pear Karaoke version
+      description: Read pear-karaoke-version.txt in your VISE folder, or name the ZIP you installed.
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Write unknown where needed.
+      placeholder: |
+        Pear Music version:
+        Game build:
+        VISE version:
+        Launcher / runner:
+        Windows version:
+        Pear Desktop version:
+        Car radio or in-game headphones:
+        Input device:
+        Other audio or HUD mods:
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include any error message, whether audio was playing, and whether the issue persists after changing tracks.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include whether it happens every time or occasionally. For timing issues, describe the mismatch without pasting lyrics.
+      placeholder: |
+        1. Start Pear Desktop and the game.
+        2. Select Pear Music in a car.
+        3. ...
+        Frequency: every time / sometimes / once
+    validations:
+      required: true
+  - type: textarea
+    id: performance
+    attributes:
+      label: Performance measurements (if relevant)
+      description: Compare the same scene and graphics settings with Karaoke enabled and disabled.
+      placeholder: |
+        FPS with Karaoke disabled:
+        FPS with Karaoke enabled:
+        CPU / GPU use:
+        When the drop starts:
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Relevant log lines, screenshot, or video (optional)
+      description: Remove private details before posting. For updater errors, include the visible error and relevant updater log lines.
+    validations:
+      required: false

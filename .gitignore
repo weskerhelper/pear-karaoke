@@ -1,0 +1,14 @@
+/target/
+/build/
+/release-prep/
+/pear-karaoke-backups/
+/scripts/.data/
+/package/plugins/
+/package/scripts/
+*.exe
+*.pdb
+*.obj
+*.lib
+*.exp
+*.zip
+.vs/
