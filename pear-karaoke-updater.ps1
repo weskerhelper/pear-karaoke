@@ -12,7 +12,7 @@ $root = [IO.Path]::GetFullPath($RunnerRoot)
 if (-not (Test-Path -LiteralPath (Join-Path $root 'vise_core.dll') -PathType Leaf) -or
     -not (Test-Path -LiteralPath (Join-Path $root 'plugins') -PathType Container) -or
     -not (Test-Path -LiteralPath (Join-Path $root 'scripts') -PathType Container)) {
-    throw 'Run this updater from the VISE folder containing vise_core.dll, plugins, and scripts.'
+    throw 'Run this updater from the main folder containing vise_core.dll, plugins, and scripts.'
 }
 
 function Assert-GameClosed {

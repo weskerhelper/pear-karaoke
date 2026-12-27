@@ -11,12 +11,12 @@ Pear Karaoke adds synchronized lyrics near the top of the screen while Pear Musi
 
 ## Install
 
-1. Close the game and launcher. Find your **VISE folder**: the folder that contains `vise_core.dll` alongside `plugins` and `scripts`. With Vodka Continued, this is usually its launcher folder. It does not have to be the game's own folder.
+1. Close the game and launcher. Find your **main mod folder**: `plugins` and `scripts` are directly inside it, with `mods` if your setup uses one. `vise_core.dll` sits at the same level. With Vodka Continued, this is usually its launcher folder; another setup may use a different main folder.
 2. Install and test Pear Music first. Keep its radio and phone files in place.
-3. Download `pear-karaoke-0.1.0-windows-x64.zip` from [Releases](https://github.com/weskerhelper/pear-karaoke/releases/latest). In File Explorer, choose **Extract All**, then copy **all files and folders inside the extracted ZIP** into the VISE folder. Merge `plugins` and `scripts` and allow Karaoke's files to be replaced if prompted. Do not put the ZIP itself, or an extra enclosing folder, inside VISE. The ZIP adds two plugin files and one control script; it does not include Pear Music or VISE.
+3. Download `pear-karaoke-0.1.0-windows-x64.zip` from [Releases](https://github.com/weskerhelper/pear-karaoke/releases/latest). In File Explorer, choose **Extract All**, then copy **all files and folders inside the extracted ZIP** into that main folder. Merge `plugins` and `scripts` and allow Karaoke's files to be replaced if prompted. Do not put the ZIP itself, or an extra enclosing folder, inside the main folder. The ZIP adds two plugin files and one control script; it does not include Pear Music or VISE.
 4. Open Pear Desktop and start a song. In game, select the Pear Music radio station in a vehicle or use in-game headphones. Lyrics appear when synchronized timing is available.
 
-After extraction, these Karaoke files should be relative to the folder containing `vise_core.dll`:
+After extraction, these Karaoke files should appear in or under that main folder:
 
 ```text
 Pear Karaoke Update.cmd
@@ -40,15 +40,15 @@ While the car radio wheel is open, hold D-pad Left and press Start to toggle kar
 
 Lyrics hide when playback is paused, the game or VISE menu is open, or a cutscene is playing. The companion tries Better Lyrics' cached word or syllable timing first, then LRCLIB if the first result is missing or incomplete. Some songs have only line timing or no synchronized lyrics. A line without enough word timestamps appears highlighted together rather than sweeping across words at a guessed pace.
 
-To uninstall, close the game and launcher, then double-click `Pear Karaoke Uninstall.cmd` in the folder containing `vise_core.dll`, alongside the `scripts` and `plugins` folders. Keep `pear-karaoke-uninstall.ps1` beside the CMD file. It backs up and removes Karaoke's installed files and saved toggle while leaving Pear Music and VISE in place.
+To uninstall, close the game and launcher, then double-click `Pear Karaoke Uninstall.cmd` in the main folder, alongside `plugins` and `scripts`. Keep `pear-karaoke-uninstall.ps1` beside the CMD file. It backs up and removes Karaoke's installed files and saved toggle while leaving Pear Music and VISE in place.
 
 ## Updates
 
 Pear Karaoke checks its own latest GitHub release once in the background when the game starts. If a newer version exists, a notice appears while the radio wheel is open. It sits below Pear Music's update notice. The check never installs files during gameplay.
 
-**To update an existing installation:** close the game and launcher, then double-click `Pear Karaoke Update.cmd` in the folder containing `vise_core.dll`. Leave `pear-karaoke-updater.ps1` next to it. The CMD runs the PS1, which checks this GitHub repository, downloads the newer ZIP, verifies its published SHA-256 digest and contents, backs up existing Karaoke files, and restores them if installation fails. You do not need to extract a new ZIP for this method. It does not update Pear Music.
+**To update an existing installation:** close the game and launcher, then double-click `Pear Karaoke Update.cmd` in the main folder, alongside `plugins` and `scripts`. Leave `pear-karaoke-updater.ps1` next to it. The CMD runs the PS1, which checks this GitHub repository, downloads the newer ZIP, verifies its published SHA-256 digest and contents, backs up existing Karaoke files, and restores them if installation fails. You do not need to extract a new ZIP for this method. It does not update Pear Music.
 
-**To update manually instead:** download the newer Windows ZIP from [Releases](https://github.com/weskerhelper/pear-karaoke/releases/latest), close the game and launcher, and repeat the full extraction steps above. Copy the entire ZIP contents, including the updated CMD, PS1, version file, plugins, and script, into the same VISE folder. Keep Pear Music's files in place.
+**To update manually instead:** download the newer Windows ZIP from [Releases](https://github.com/weskerhelper/pear-karaoke/releases/latest), close the game and launcher, and repeat the full extraction steps above. Copy the entire ZIP contents, including the updated CMD, PS1, version file, plugins, and script, into the same main folder. Keep Pear Music's files in place.
 
 ## Build from source
 
@@ -56,7 +56,7 @@ The player ZIP contains compiled plugins and the control script. Rust, Visual St
 
 From an x64 Native Tools Command Prompt for Visual Studio, run `build-hud.cmd`. This builds `build/plugins/pear_karaoke_hud.asi` and `build/plugins/pear_karaoke_prototype.dll`. The `pear_karaoke_prototype` internal filename is retained for compatibility with existing installations. Run `cargo test --offline` for parser and timing tests. `src/main.rs` is an optional console diagnostic; its executable is not part of the player ZIP.
 
-Run `powershell -ExecutionPolicy Bypass -File .\prepare-release.ps1` to create the clean GitHub source snapshot and allowlisted Windows player ZIP. The packaging scripts reject Rust build executables, debug symbols, and unexpected files. Run `powershell -ExecutionPolicy Bypass -File .\tests\test-updater.ps1` and `powershell -ExecutionPolicy Bypass -File .\tests\test-uninstall.ps1` to exercise the commands against temporary fake VISE folders. Increment the Cargo, HUD, package, and updater versions together for each future release.
+Run `powershell -ExecutionPolicy Bypass -File .\prepare-release.ps1` to create the clean GitHub source snapshot and allowlisted Windows player ZIP. The packaging scripts reject Rust build executables, debug symbols, and unexpected files. Run `powershell -ExecutionPolicy Bypass -File .\tests\test-updater.ps1` and `powershell -ExecutionPolicy Bypass -File .\tests\test-uninstall.ps1` to exercise the commands against temporary fake mod folders. Increment the Cargo, HUD, package, and updater versions together for each future release.
 
 Source layout: `src/lyrics.rs` reads the Windows media session and selects lyric timing; `src/lib.rs` exposes the state to the HUD; `hud/pear_karaoke_hud.cpp` draws lyrics and reads game radio state; `scripts/pear_karaoke_controls.luau` handles the wheel hint and toggle.
 
