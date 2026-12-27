@@ -11,12 +11,12 @@ Pear Karaoke adds synchronized lyrics near the top of the screen while Pear Musi
 
 ## Install
 
-1. Close the game and launcher. Find your **main mod folder**: `plugins` and `scripts` are directly inside it, with `mods` if your setup uses one. `vise_core.dll` sits at the same level. With Vodka Continued, this is usually its launcher folder; another setup may use a different main folder.
+1. Close the game and launcher. Find your **launcher folder**, where you run the game from. It contains `plugins`, `scripts`, and `vise_core.dll` directly inside it; some setups also have `mods` there.
 2. Install and test Pear Music first. Keep its radio and phone files in place.
-3. Download `pear-karaoke-0.1.0-windows-x64.zip` from [Releases](https://github.com/weskerhelper/pear-karaoke/releases/latest). In File Explorer, choose **Extract All**, then copy **all files and folders inside the extracted ZIP** into that main folder. Merge `plugins` and `scripts` and allow Karaoke's files to be replaced if prompted. Do not put the ZIP itself, or an extra enclosing folder, inside the main folder. The ZIP adds two plugin files and one control script; it does not include Pear Music or VISE.
+3. Download `pear-karaoke-0.1.0-windows-x64.zip` from [Releases](https://github.com/weskerhelper/pear-karaoke/releases/latest). In File Explorer, choose **Extract All**, then copy **all files and folders inside the extracted ZIP** into your launcher folder. Merge `plugins` and `scripts` and allow Karaoke's files to be replaced if prompted. Do not put the ZIP itself, or an extra enclosing folder, inside the launcher folder. The ZIP adds two plugin files and one control script; it does not include Pear Music or VISE.
 4. Open Pear Desktop and start a song. In game, select the Pear Music radio station in a vehicle or use in-game headphones. Lyrics appear when synchronized timing is available.
 
-After extraction, these Karaoke files should appear in or under that main folder:
+After extraction, these Karaoke files should appear in or under that launcher folder:
 
 ```text
 Pear Karaoke Update.cmd
@@ -40,15 +40,15 @@ While the car radio wheel is open, hold D-pad Left and press Start to toggle kar
 
 Lyrics hide when playback is paused, the game or VISE menu is open, or a cutscene is playing. The companion tries Better Lyrics' cached word or syllable timing first, then LRCLIB if the first result is missing or incomplete. Some songs have only line timing or no synchronized lyrics. A line without enough word timestamps appears highlighted together rather than sweeping across words at a guessed pace.
 
-To uninstall, close the game and launcher, then double-click `Pear Karaoke Uninstall.cmd` in the main folder, alongside `plugins` and `scripts`. Keep `pear-karaoke-uninstall.ps1` beside the CMD file. It backs up and removes Karaoke's installed files and saved toggle while leaving Pear Music and VISE in place.
+To uninstall, close the game and launcher, then double-click `Pear Karaoke Uninstall.cmd` in the launcher folder, alongside `plugins` and `scripts`. Keep `pear-karaoke-uninstall.ps1` beside the CMD file. It backs up and removes Karaoke's installed files and saved toggle while leaving Pear Music and VISE in place.
 
 ## Updates
 
 Pear Karaoke checks its own latest GitHub release once in the background when the game starts. If a newer version exists, a notice appears while the radio wheel is open. It sits below Pear Music's update notice. The check never installs files during gameplay.
 
-**To update an existing installation:** close the game and launcher, then double-click `Pear Karaoke Update.cmd` in the main folder, alongside `plugins` and `scripts`. Leave `pear-karaoke-updater.ps1` next to it. The CMD runs the PS1, which checks this GitHub repository, downloads the newer ZIP, verifies its published SHA-256 digest and contents, backs up existing Karaoke files, and restores them if installation fails. You do not need to extract a new ZIP for this method. It does not update Pear Music.
+**To update an existing installation:** close the game and launcher, then double-click `Pear Karaoke Update.cmd` in the launcher folder, alongside `plugins` and `scripts`. Leave `pear-karaoke-updater.ps1` next to it. The CMD runs the PS1, which checks this GitHub repository, downloads the newer ZIP, verifies its published SHA-256 digest and contents, backs up existing Karaoke files, and restores them if installation fails. You do not need to extract a new ZIP for this method. It does not update Pear Music.
 
-**To update manually instead:** download the newer Windows ZIP from [Releases](https://github.com/weskerhelper/pear-karaoke/releases/latest), close the game and launcher, and repeat the full extraction steps above. Copy the entire ZIP contents, including the updated CMD, PS1, version file, plugins, and script, into the same main folder. Keep Pear Music's files in place.
+**To update manually instead:** download the newer Windows ZIP from [Releases](https://github.com/weskerhelper/pear-karaoke/releases/latest), close the game and launcher, and repeat the full extraction steps above. Copy the entire ZIP contents, including the updated CMD, PS1, version file, plugins, and script, into the same launcher folder. Keep Pear Music's files in place.
 
 ## Build from source
 

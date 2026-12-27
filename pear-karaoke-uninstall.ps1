@@ -12,7 +12,7 @@ $root = [IO.Path]::GetFullPath($RunnerRoot)
 if (-not (Test-Path -LiteralPath (Join-Path $root 'vise_core.dll') -PathType Leaf) -or
     -not (Test-Path -LiteralPath (Join-Path $root 'plugins') -PathType Container) -or
     -not (Test-Path -LiteralPath (Join-Path $root 'scripts') -PathType Container)) {
-    throw 'Run this uninstaller from the main folder containing vise_core.dll, plugins, and scripts.'
+    throw 'Run this uninstaller from the launcher folder containing vise_core.dll, plugins, and scripts.'
 }
 
 $busy = @(Get-Process | Where-Object {
@@ -38,7 +38,7 @@ $backup = Join-Path $root ("pear-karaoke-backups\uninstall-" +
 foreach ($name in $present) {
     $source = [IO.Path]::GetFullPath((Join-Path $root $name))
     if (-not $source.StartsWith($root.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
-        throw "File escaped the main folder: $name"
+        throw "File escaped the launcher folder: $name"
     }
     $saved = Join-Path $backup $name
     New-Item -ItemType Directory -Force -Path (Split-Path $saved) | Out-Null
